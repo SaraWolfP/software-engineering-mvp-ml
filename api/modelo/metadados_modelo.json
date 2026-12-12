@@ -1,0 +1,54 @@
+{
+  "nome": "Classificador de risco de crédito — German Credit (UCI)",
+  "algoritmo": "SVM",
+  "estimador": "SVC",
+  "hiperparametros": "C=0.01, class_weight=balanced, kernel=linear, escala=StandardScaler",
+  "atributos_numericos": [
+    "duracao_meses",
+    "valor_credito",
+    "taxa_parcela_renda",
+    "tempo_residencia",
+    "idade",
+    "creditos_existentes",
+    "dependentes"
+  ],
+  "atributos_categoricos": [
+    "status_conta_corrente",
+    "historico_credito",
+    "finalidade",
+    "poupanca",
+    "tempo_emprego",
+    "outros_devedores",
+    "patrimonio",
+    "outros_parcelamentos",
+    "moradia",
+    "emprego"
+  ],
+  "atributos_removidos_por_privacidade": [
+    "estado_civil_sexo",
+    "trabalhador_estrangeiro",
+    "telefone"
+  ],
+  "classes": {
+    "0": "bom pagador",
+    "1": "mau pagador"
+  },
+  "metrica_selecao": "f1",
+  "f1_validacao_cruzada": 0.6007,
+  "metricas_teste": {
+    "acuracia": 0.745,
+    "precisao": 0.5517,
+    "recall": 0.8,
+    "f1": 0.6531,
+    "auc": 0.8262,
+    "custo_medio": 0.495
+  },
+  "versoes": {
+    "python": "3.12.3",
+    "scikit_learn": "1.6.1",
+    "pandas": "2.2.2",
+    "numpy": "2.0.2"
+  },
+  "treinado_em": "2026-12-12T16:23:13Z",
+  "sha256": "df2600c9dfbb3b96e75e8bf06d9408c6f2562b88f1f67dbc262592a9cfa0d0f4"
+}
