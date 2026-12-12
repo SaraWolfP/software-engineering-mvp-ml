@@ -1,0 +1,43 @@
+# docker-compose.yml
+#
+# Sobe a aplicação inteira — interface e API com o modelo embarcado — com um
+# comando, a partir da raiz do repositório:
+#
+#     docker compose up --build
+#
+# O build da API roda a suíte de testes, inclusive o teste de desempenho do
+# modelo. Se o modelo não atingir os requisitos mínimos, o build falha e
+# nada sobe.
+
+services:
+  api:
+    build: ./api
+    image: software-engineering-mvp-ml-api
+    container_name: risco-credito-api
+    restart: unless-stopped
+    ports:
+      # 5001 no host: o AirPlay Receiver do macOS ocupa a 5000 por padrão,
+      # e um conflito aqui impediria a stack inteira de subir.
+      - "5001:5000"
+    volumes:
+      - dados-api:/app/dados # o histórico de predições sobrevive à recriação do container
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health', timeout=5)"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+
+  front:
+    build: ./front
+    image: software-engineering-mvp-ml-front
+    container_name: risco-credito-front
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  dados-api:

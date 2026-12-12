@@ -1,0 +1,22 @@
+# Dependências locais — a imagem instala as suas a partir do requirements.txt.
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Banco de desenvolvimento: o container usa o volume em /app/dados.
+*.db
+*.db-wal
+*.db-shm
+dados/
+
+# Metadados do editor e do sistema de arquivos.
+.vscode/
+.idea/
+.DS_Store
+*.log
+*.md
+
+# testes/ e requirements-dev.txt NÃO são ignorados: o estágio de teste do
+# Dockerfile precisa deles. O estágio final copia só o código de execução.
