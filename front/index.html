@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Classifique um pedido de crédito como bom ou mau pagador com um modelo de machine learning treinado no dataset German Credit (UCI)." />
+  <title>Risco de Crédito — Classificação com Machine Learning</title>
+
+  <!-- Bibliotecas locais (vendor/) — nenhuma dependência de CDN em tempo de execução -->
+  <link rel="stylesheet" href="vendor/bootstrap.min.css" />
+  <link rel="stylesheet" href="vendor/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ══ HEADER ═══════════════════════════════════════════════════════════ -->
+  <header class="app-header">
+    <div class="container-fluid d-flex align-items-center gap-3 py-3">
+      <i class="bi bi-shield-check header-icon"></i>
+      <div class="flex-grow-1">
+        <h1 class="app-title mb-0">Risco de Crédito</h1>
+        <p class="app-subtitle mb-0">
+          Classificação de bons e maus pagadores com machine learning
+        </p>
+      </div>
+      <a class="link-swagger d-none d-md-inline-flex" id="link-swagger"
+         href="http://localhost:5000/apidocs" target="_blank" rel="noopener">
+        <i class="bi bi-file-earmark-code me-1"></i>API
+      </a>
+    </div>
+  </header>
+
+  <!-- ══ FAIXA DO MODELO (metadados servidos pelo back-end) ═══════════════ -->
+  <section class="indicadores-wrapper">
+    <div class="container-fluid py-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="secao-titulo mb-0">
+          <i class="bi bi-cpu me-2"></i>Modelo carregado no back-end
+        </h2>
+        <span class="badge origem-badge" id="modelo-integridade" tabindex="0">Carregando…</span>
+      </div>
+      <div class="row g-3" id="faixa-modelo"><!-- preenchido via JS --></div>
+    </div>
+  </section>
+
+  <main class="container-fluid py-4">
+    <div class="row g-4">
+
+      <!-- ══ COLUNA ESQUERDA — Pedido de crédito ═══════════════════════ -->
+      <div class="col-xl-7 col-lg-6">
+        <div class="card card-section">
+          <div class="card-header section-header">
+            <i class="bi bi-person-vcard me-2"></i>Novo pedido de crédito
+          </div>
+
+          <div class="barra-exemplos">
+            <span><i class="bi bi-magic me-1"></i>Preencher com um exemplo:</span>
+            <button type="button" class="btn-acao-sm" id="btn-exemplo-bom">Perfil de baixo risco</button>
+            <button type="button" class="btn-danger-sm" id="btn-exemplo-mau">Perfil de alto risco</button>
+            <button type="button" class="btn btn-link btn-sm ms-auto p-0" id="btn-limpar">Limpar</button>
+          </div>
+
+          <div class="card-body">
+            <form id="form-pedido" novalidate>
+              <div id="campos-pedido">
+                <!-- Montado via JS a partir de GET /modelo/atributos -->
+                <div class="skeleton skeleton-linha-curta"></div>
+                <div class="skeleton skeleton-linha-grande"></div>
+                <div class="skeleton skeleton-linha-curta"></div>
+                <div class="skeleton skeleton-linha-grande"></div>
+              </div>
+
+              <div class="aviso-privacidade mt-3">
+                <i class="bi bi-incognito"></i>
+                <span>
+                  Por privacidade, este formulário <strong>não pede sexo, estado civil,
+                  nacionalidade nem telefone</strong>. Esses dados existem no dataset original,
+                  mas foram retirados do modelo: não devem pesar numa decisão de crédito.
+                </span>
+              </div>
+
+              <div id="pedido-erro" class="alert alert-danger d-none py-2 mt-3" role="alert"></div>
+
+              <button type="submit" class="btn btn-primary w-100 mt-3" id="btn-classificar">
+                <i class="bi bi-cpu me-1"></i>Classificar pedido
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ COLUNA DIREITA — Resultado e histórico ════════════════════ -->
+      <div class="col-xl-5 col-lg-6">
+
+        <!-- Resultado da predição -->
+        <div class="card card-section card-destaque mb-4">
+          <div class="card-header section-header section-header-destaque">
+            <i class="bi bi-clipboard-check me-2"></i>Resultado da classificação
+          </div>
+          <div class="card-body">
+            <div id="resultado-vazio" class="empty-state">
+              <i class="bi bi-cpu"></i>
+              <p>Preencha o pedido ao lado e clique em <strong>Classificar pedido</strong>.</p>
+            </div>
+            <div id="resultado-predicao" class="d-none"><!-- preenchido via JS --></div>
+          </div>
+        </div>
+
+        <!-- Histórico de predições -->
+        <div class="card card-section">
+          <div class="card-header section-header d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-clock-history me-2"></i>Histórico de predições</span>
+            <span class="badge badge-count" id="badge-total-historico">0</span>
+          </div>
+
+          <div class="filtros-lista">
+            <select class="form-select form-select-sm" id="filtro-resultado" aria-label="Filtrar por resultado">
+              <option value="">Todos os resultados</option>
+              <option value="BOM">Só bons pagadores</option>
+              <option value="MAU">Só maus pagadores</option>
+            </select>
+          </div>
+
+          <div class="card-body p-0">
+            <div id="historico-vazio" class="empty-state empty-state-sm">
+              <i class="bi bi-inbox"></i>
+              <p>Nenhuma predição feita ainda.</p>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-historico mb-0 d-none" id="tabela-historico">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Pedido</th>
+                    <th>Resultado</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-historico"><!-- preenchido via JS --></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card-footer paginacao-footer d-none" id="paginacao-historico">
+            <button class="btn btn-sm btn-outline-secondary" id="btn-pagina-anterior" aria-label="Página anterior">
+              <i class="bi bi-chevron-left"></i>
+            </button>
+            <span class="paginacao-info" id="paginacao-info">—</span>
+            <button class="btn btn-sm btn-outline-secondary" id="btn-pagina-proxima" aria-label="Próxima página">
+              <i class="bi bi-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ══ TOAST ════════════════════════════════════════════════════════════ -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="app-toast" class="toast align-items-center border-0" role="alert" aria-live="assertive">
+      <div class="d-flex">
+        <div class="toast-body" id="toast-mensagem"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Fechar"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Biblioteca local -->
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+
+  <!-- Módulos da aplicação (a ordem importa: api → telas → boot) -->
+  <script src="js/api.js"></script>
+  <script src="js/modelo.js"></script>
+  <script src="js/formulario.js"></script>
+  <script src="js/resultado.js"></script>
+  <script src="js/historico.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

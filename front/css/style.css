@@ -1,0 +1,626 @@
+/* ═══════════════════════════════════════════════════════════════
+   RISCO DE CRÉDITO — Estilos Customizados
+   Tema, componentes e paleta herdados do MVP "Amortiza ou Investe?"
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Variáveis de tema ──────────────────────────────────────── */
+:root {
+  --navy:      #0d1b2a;
+  --navy-mid:  #1b2e45;
+  --navy-soft: #243b55;
+  --teal:      #00b4d8;
+  --teal-dark: #0096b7;
+  --green:     #2dc653;
+  --green-dark:#25a847;
+  --amber:     #f9a825;
+  --red:       #e63946;
+  --red-dark:  #c62f3b;
+  --bg:        #f0f4f8;
+  --card-bg:   #ffffff;
+  --text-main: #1a1a2e;
+  --text-muted:#6b7a90;
+  --border:    #d6e0ee;
+  --shadow-sm: 0 2px 8px rgba(13,27,42,0.08);
+  --shadow-md: 0 6px 24px rgba(13,27,42,0.13);
+  --radius:    12px;
+  --radius-sm: 8px;
+}
+
+/* ── Reset / Base ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.app-header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+  color: #fff;
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-icon {
+  font-size: 2rem;
+  color: var(--teal);
+  flex-shrink: 0;
+}
+
+.app-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.app-subtitle {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.6);
+}
+
+/* ── Link para o Swagger no header ───────────────────────────── */
+.link-swagger {
+  align-items: center;
+  color: rgba(255,255,255,0.65);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: var(--radius-sm);
+  padding: 0.3rem 0.7rem;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.link-swagger:hover {
+  color: #fff;
+  border-color: var(--teal);
+  background: rgba(0,180,216,0.15);
+}
+
+/* ── Cards genéricos ─────────────────────────────────────────── */
+.card-section {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  background: var(--card-bg);
+  overflow: hidden;
+}
+
+.section-header {
+  background: linear-gradient(90deg, var(--navy-mid) 0%, var(--navy-soft) 100%);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.75rem 1rem;
+  border-bottom: none;
+}
+
+.card-destaque {
+  border: 1px solid var(--teal);
+  box-shadow: var(--shadow-md);
+}
+
+.section-header-destaque {
+  background: linear-gradient(90deg, var(--navy) 0%, var(--teal-dark) 100%);
+  font-size: 0.95rem;
+}
+
+/* ── Formulários ─────────────────────────────────────────────── */
+.form-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.3rem;
+}
+
+.form-control,
+.form-select {
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  font-size: 0.9rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(0,180,216,0.15);
+  outline: none;
+}
+
+.form-text {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* O placeholder desabilitado fica em cinza, como um campo ainda não preenchido. */
+.form-select:invalid {
+  color: var(--text-muted);
+}
+
+/* Subtítulo de cada grupo de campos do pedido */
+.grupo-titulo {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--teal-dark);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.35rem;
+  margin: 1.25rem 0 0.75rem;
+}
+
+.grupo-titulo:first-child {
+  margin-top: 0;
+}
+
+/* Barra de atalhos acima do formulário */
+.barra-exemplos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: #f8fafd;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Aviso de privacidade no rodapé do formulário */
+.aviso-privacidade {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  background: #f5f8fc;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.75rem;
+}
+
+.aviso-privacidade i {
+  color: var(--teal-dark);
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+/* ── Botões ──────────────────────────────────────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0,180,216,0.35);
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+}
+
+.btn-acao-sm,
+.btn-danger-sm {
+  background: transparent;
+  border-radius: 6px;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, transform 0.1s;
+}
+
+.btn-acao-sm {
+  border: 1px solid var(--teal);
+  color: var(--teal-dark);
+}
+
+.btn-acao-sm:hover {
+  background: var(--teal);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.btn-danger-sm {
+  border: 1px solid var(--red);
+  color: var(--red);
+}
+
+.btn-danger-sm:hover {
+  background: var(--red);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ── Badge de contagem ───────────────────────────────────────── */
+.badge-count {
+  background: var(--teal);
+  color: #fff;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25em 0.65em;
+}
+
+/* ── Faixa escura do modelo (logo abaixo do header) ──────────── */
+.indicadores-wrapper {
+  background: linear-gradient(135deg, var(--navy-mid) 0%, var(--navy) 100%);
+  border-bottom: 3px solid var(--teal-dark);
+  box-shadow: var(--shadow-sm);
+}
+
+.secao-titulo {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.75);
+}
+
+/* Card claro apoiado sobre a faixa escura.
+   Cada card define --cor-indicador inline (vem do JS). */
+.indicador-card {
+  --cor-indicador: var(--teal);
+  border: none;
+  border-left: 4px solid var(--cor-indicador);
+  border-radius: var(--radius-sm);
+  background: var(--card-bg);
+  box-shadow: var(--shadow-sm);
+  height: 100%;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.indicador-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.indicador-card .card-body {
+  padding: 0.75rem 1rem;
+}
+
+.indicador-rotulo {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin: 0 0 0.15rem;
+}
+
+.indicador-valor {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.indicador-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin: 0.2rem 0 0;
+}
+
+/* Ícone de ajuda nos cards: discreto por padrão, ganha cor no hover e no foco. */
+.indicador-ajuda {
+  font-size: 0.8rem;
+  color: var(--cor-indicador, var(--teal));
+  opacity: 0.55;
+  cursor: help;
+  margin-left: 0.25rem;
+  vertical-align: baseline;
+  transition: opacity 0.15s ease;
+}
+
+.indicador-ajuda:hover,
+.indicador-ajuda:focus-visible {
+  opacity: 1;
+  outline: none;
+}
+
+/* O tooltip padrão do Bootstrap tem 200px de largura máxima, estreito demais
+   para um parágrafo de explicação. */
+.tooltip-ajuda .tooltip-inner {
+  max-width: 320px;
+  text-align: left;
+  line-height: 1.45;
+  padding: 0.55rem 0.7rem;
+  background: var(--navy);
+}
+
+/* Selo de integridade do modelo */
+.origem-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-radius: 20px;
+  padding: 0.35em 0.75em;
+  background: rgba(45,198,83,0.18);
+  color: #8ef0a9;
+  cursor: help;
+}
+
+/* ── Card de veredito da predição ────────────────────────────── */
+.veredito-card {
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--text-muted);
+  border-radius: var(--radius-sm);
+  background: var(--card-bg);
+  box-shadow: var(--shadow-sm);
+  padding: 1rem 1.15rem;
+  animation: fadeInUp 0.3s ease both;
+}
+
+.veredito-bom {
+  border-left-color: var(--green);
+  background: linear-gradient(135deg, #e8fff0, var(--card-bg) 55%);
+}
+
+.veredito-mau {
+  border-left-color: var(--red);
+  background: linear-gradient(135deg, #ffecee, var(--card-bg) 55%);
+}
+
+.veredito-icone {
+  font-size: 2.2rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.veredito-bom .veredito-icone { color: var(--green-dark); }
+.veredito-mau .veredito-icone { color: var(--red); }
+
+.veredito-titulo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-main);
+}
+
+.veredito-subtitulo {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.veredito-mensagem {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+/* Versão compacta do veredito, usada na tabela do histórico */
+.badge-veredito {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 20px;
+  padding: 0.3em 0.7em;
+}
+
+.badge-veredito.veredito-bom {
+  background: rgba(45,198,83,0.14);
+  color: var(--green-dark);
+}
+
+.badge-veredito.veredito-mau {
+  background: rgba(230,57,70,0.12);
+  color: var(--red-dark);
+}
+
+/* ── Detalhes do pedido classificado ─────────────────────────── */
+.detalhes-pedido {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.detalhe-item {
+  background: #f5f8fc;
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.65rem;
+}
+
+.detalhe-rotulo {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.detalhe-valor {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.nota-academica {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin: 0.85rem 0 0;
+}
+
+/* ── Tabela do histórico ─────────────────────────────────────── */
+.table-historico {
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.table-historico thead th {
+  background: #f5f8fc;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--border);
+  padding: 0.6rem 0.9rem;
+  white-space: nowrap;
+}
+
+.table-historico tbody tr {
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.table-historico tbody tr:last-child {
+  border-bottom: none;
+}
+
+.table-historico tbody tr:hover {
+  background: #eaf6ff;
+}
+
+.table-historico tbody tr.selecionado {
+  background: linear-gradient(90deg, #ddf4ff 0%, #edf9ff 100%);
+  box-shadow: inset 3px 0 0 var(--teal);
+}
+
+.table-historico tbody td {
+  padding: 0.65rem 0.9rem;
+  vertical-align: middle;
+}
+
+/* ── Faixa de filtros e rodapé de paginação ──────────────────── */
+.filtros-lista {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: #f8fafd;
+}
+
+.paginacao-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: #f8fafd;
+  border-top: 1px solid var(--border);
+  padding: 0.5rem 1rem;
+}
+
+.paginacao-info {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ── Estado vazio ────────────────────────────────────────────── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+  color: var(--text-muted);
+  gap: 0.5rem;
+}
+
+.empty-state i {
+  font-size: 2.2rem;
+  opacity: 0.4;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.empty-state-sm {
+  padding: 1.5rem 1rem;
+}
+
+.empty-state-sm i {
+  font-size: 1.5rem;
+}
+
+/* ── Esqueletos de carregamento (shimmer) ────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, #e9eef5 25%, #f4f7fb 50%, #e9eef5 75%);
+  background-size: 200% 100%;
+  border-radius: 6px;
+  animation: shimmer 1.3s ease-in-out infinite;
+}
+
+.skeleton-linha-curta {
+  height: 12px;
+  width: 40%;
+  margin-bottom: 8px;
+}
+
+.skeleton-linha-grande {
+  height: 26px;
+  width: 70%;
+  margin-bottom: 8px;
+}
+
+/* ── Toast ───────────────────────────────────────────────────── */
+.toast {
+  min-width: 260px;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.toast.bg-success { background: var(--green) !important; }
+.toast.bg-danger  { background: var(--red) !important; }
+
+/* ── Animações ───────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+/* ── Scrollbar personalizada ─────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── Responsividade ──────────────────────────────────────────── */
+@media (max-width: 992px) {
+  .indicador-valor { font-size: 1.4rem; }
+}
+
+@media (max-width: 768px) {
+  .veredito-icone  { font-size: 1.8rem; }
+  .veredito-titulo { font-size: 1.1rem; }
+}
+
+@media (max-width: 576px) {
+  .app-title    { font-size: 1.1rem; }
+  .app-subtitle { display: none; }
+  .secao-titulo { font-size: 0.7rem; }
+  .paginacao-info { font-size: 0.7rem; }
+}

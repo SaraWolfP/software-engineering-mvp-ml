@@ -1,0 +1,2 @@
+Bibliotecas de terceiros (Bootstrap e Bootstrap Icons), versionadas no repositório.
+Para atualizar as versões, rode ./scripts/baixar-vendor.sh a partir da pasta front/.
