@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" font-family="Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#243b55"/>
+    </marker>
+    <marker id="seta-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0096b7"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="560" fill="#f0f4f8"/>
+
+  <!-- ── Faixa: treino (offline) ─────────────────────────────────────── -->
+  <text x="40" y="44" font-size="13" font-weight="700" fill="#6b7a90" letter-spacing="1.5">TREINO — FEITO UMA VEZ, FORA DA APLICAÇÃO</text>
+
+  <rect x="40" y="62" width="220" height="110" rx="12" fill="#fff" stroke="#d6e0ee" stroke-width="1.5"/>
+  <text x="150" y="95" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a2e">Dataset</text>
+  <text x="150" y="118" text-anchor="middle" font-size="12" fill="#6b7a90">dados/german_credit.csv</text>
+  <text x="150" y="138" text-anchor="middle" font-size="12" fill="#6b7a90">UCI · 1.000 clientes</text>
+  <text x="150" y="158" text-anchor="middle" font-size="12" fill="#6b7a90">lido pela URL raw do GitHub</text>
+
+  <rect x="330" y="62" width="300" height="110" rx="12" fill="#fff" stroke="#00b4d8" stroke-width="2"/>
+  <text x="480" y="95" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a2e">Notebook · Google Colab</text>
+  <text x="480" y="118" text-anchor="middle" font-size="12" fill="#6b7a90">holdout · pipelines · validação cruzada</text>
+  <text x="480" y="138" text-anchor="middle" font-size="12" fill="#6b7a90">KNN · Árvore · Naive Bayes · SVM</text>
+  <text x="480" y="158" text-anchor="middle" font-size="12" fill="#6b7a90">GridSearchCV → SVM linear</text>
+
+  <rect x="700" y="62" width="360" height="110" rx="12" fill="#fff" stroke="#d6e0ee" stroke-width="1.5"/>
+  <text x="880" y="95" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a2e">Artefatos exportados · api/modelo/</text>
+  <text x="880" y="118" text-anchor="middle" font-size="12" fill="#6b7a90">modelo_credito.pkl (pipeline completo)</text>
+  <text x="880" y="138" text-anchor="middle" font-size="12" fill="#6b7a90">metadados_modelo.json (métricas + SHA-256)</text>
+  <text x="880" y="158" text-anchor="middle" font-size="12" fill="#6b7a90">dados_teste.csv (200 clientes nunca vistos)</text>
+
+  <line x1="260" y1="117" x2="326" y2="117" stroke="#243b55" stroke-width="2" marker-end="url(#seta)"/>
+  <line x1="630" y1="117" x2="696" y2="117" stroke="#243b55" stroke-width="2" marker-end="url(#seta)"/>
+
+  <!-- ── Faixa: aplicação (docker compose) ───────────────────────────── -->
+  <rect x="20" y="220" width="1060" height="320" rx="16" fill="none" stroke="#243b55" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="40" y="250" font-size="13" font-weight="700" fill="#6b7a90" letter-spacing="1.5">APLICAÇÃO FULL STACK — docker compose up --build</text>
+
+  <!-- Navegador -->
+  <rect x="40" y="290" width="220" height="150" rx="12" fill="#fff" stroke="#d6e0ee" stroke-width="1.5"/>
+  <text x="150" y="325" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a2e">Navegador</text>
+  <text x="150" y="350" text-anchor="middle" font-size="12" fill="#6b7a90">formulário do pedido</text>
+  <text x="150" y="370" text-anchor="middle" font-size="12" fill="#6b7a90">resultado da predição</text>
+  <text x="150" y="390" text-anchor="middle" font-size="12" fill="#6b7a90">histórico</text>
+  <text x="150" y="420" text-anchor="middle" font-size="12" font-weight="600" fill="#0096b7">localhost:8080</text>
+
+  <!-- Front -->
+  <rect x="330" y="290" width="240" height="150" rx="12" fill="#1b2e45"/>
+  <text x="450" y="325" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Front-end · nginx</text>
+  <text x="450" y="350" text-anchor="middle" font-size="12" fill="#b8c4d6">HTML · CSS · JavaScript</text>
+  <text x="450" y="370" text-anchor="middle" font-size="12" fill="#b8c4d6">Bootstrap (vendor/)</text>
+  <text x="450" y="390" text-anchor="middle" font-size="12" fill="#b8c4d6">proxy /api/ → api:5000</text>
+  <text x="450" y="420" text-anchor="middle" font-size="12" font-weight="600" fill="#00b4d8">container front</text>
+
+  <!-- API -->
+  <rect x="640" y="290" width="270" height="150" rx="12" fill="#1b2e45" stroke="#00b4d8" stroke-width="2"/>
+  <text x="775" y="325" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Back-end · Flask + Gunicorn</text>
+  <text x="775" y="350" text-anchor="middle" font-size="12" fill="#b8c4d6">confere SHA-256 e carrega o .pkl</text>
+  <text x="775" y="370" text-anchor="middle" font-size="12" fill="#b8c4d6">valida entrada · prediz a classe</text>
+  <text x="775" y="390" text-anchor="middle" font-size="12" fill="#b8c4d6">Swagger em /apidocs</text>
+  <text x="775" y="420" text-anchor="middle" font-size="12" font-weight="600" fill="#00b4d8">container api · porta 5001</text>
+
+  <!-- SQLite -->
+  <rect x="960" y="305" width="100" height="120" rx="12" fill="#fff" stroke="#d6e0ee" stroke-width="1.5"/>
+  <text x="1010" y="345" text-anchor="middle" font-size="14" font-weight="700" fill="#1a1a2e">SQLite</text>
+  <text x="1010" y="368" text-anchor="middle" font-size="11" fill="#6b7a90">histórico de</text>
+  <text x="1010" y="384" text-anchor="middle" font-size="11" fill="#6b7a90">predições</text>
+  <text x="1010" y="405" text-anchor="middle" font-size="11" fill="#6b7a90">(volume)</text>
+
+  <line x1="260" y1="365" x2="326" y2="365" stroke="#243b55" stroke-width="2" marker-end="url(#seta)" marker-start="url(#seta)"/>
+  <line x1="570" y1="365" x2="636" y2="365" stroke="#243b55" stroke-width="2" marker-end="url(#seta)" marker-start="url(#seta)"/>
+  <line x1="910" y1="365" x2="956" y2="365" stroke="#243b55" stroke-width="2" marker-end="url(#seta)" marker-start="url(#seta)"/>
+
+  <!-- Modelo embarcado -->
+  <path d="M880 172 L880 196 L775 196 L775 286" fill="none" stroke="#0096b7" stroke-width="2" marker-end="url(#seta-teal)"/>
+  <text x="763" y="210" text-anchor="end" font-size="12" font-weight="600" fill="#0096b7">carregado no boot (modelo embarcado)</text>
+
+  <!-- PyTest -->
+  <rect x="640" y="460" width="420" height="68" rx="10" fill="#fff8e6" stroke="#f9a825" stroke-width="1.5"/>
+  <text x="850" y="482" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1a2e">PyTest no build da imagem da API</text>
+  <text x="850" y="501" text-anchor="middle" font-size="12" fill="#6b7a90">acurácia ≥ 0,70 · recall ≥ 0,70 · F1 ≥ 0,60 · custo ≤ 0,70</text>
+  <text x="850" y="518" text-anchor="middle" font-size="12" fill="#6b7a90">modelo abaixo disso: o build falha e não há imagem</text>
+  <line x1="775" y1="458" x2="775" y2="444" stroke="#f9a825" stroke-width="2" marker-end="url(#seta)"/>
+</svg>
