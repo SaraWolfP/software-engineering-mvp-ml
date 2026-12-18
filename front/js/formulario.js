@@ -39,14 +39,14 @@ const EXEMPLOS = {
   bom: {
     duracao_meses: 12, valor_credito: 2000, taxa_parcela_renda: 2,
     tempo_residencia: 4, idade: 45, creditos_existentes: 1, dependentes: 1,
-    status_conta_corrente: 'A14', historico_credito: 'A34', finalidade: 'A43',
+    status_conta_corrente: 'A14', historico_credito: 'A32', finalidade: 'A43',
     poupanca: 'A64', tempo_emprego: 'A75', outros_devedores: 'A101',
     patrimonio: 'A121', outros_parcelamentos: 'A143', moradia: 'A152', emprego: 'A173',
   },
   mau: {
     duracao_meses: 48, valor_credito: 12000, taxa_parcela_renda: 4,
     tempo_residencia: 4, idade: 22, creditos_existentes: 1, dependentes: 1,
-    status_conta_corrente: 'A11', historico_credito: 'A31', finalidade: 'A40',
+    status_conta_corrente: 'A11', historico_credito: 'A33', finalidade: 'A40',
     poupanca: 'A61', tempo_emprego: 'A72', outros_devedores: 'A101',
     patrimonio: 'A124', outros_parcelamentos: 'A143', moradia: 'A151', emprego: 'A173',
   },
