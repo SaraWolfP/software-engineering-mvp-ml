@@ -13,7 +13,7 @@ Classificador de risco de crédito que separa **bons** de **maus pagadores** a p
 | **Notebook** com todo o processo de criação do modelo | [`notebook/mvp_risco_de_credito.ipynb`](notebook/mvp_risco_de_credito.ipynb) |
 | **Aplicação *full stack*** | [`api/`](api/) (back-end) e [`front/`](front/) (front-end) |
 | **Teste automatizado do modelo** (PyTest) | [`api/testes/test_modelo.py`](api/testes/test_modelo.py) |
-| **Vídeo** de apresentação | [`video/apresentacao.mp4`](video/apresentacao.mp4) |
+| **Vídeo** de apresentação | [`video/MVP.mov`](video/MVP.mov) |
 | Dataset usado pelo notebook | [`dados/german_credit.csv`](dados/german_credit.csv) |
 | Modelo exportado e seus metadados | [`api/modelo/`](api/modelo/) |
 
